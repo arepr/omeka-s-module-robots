@@ -6,11 +6,7 @@ This module creates an admin interface for publishing a `robots.txt` file.
 
 Use the zipped releases provided on GitHub for a standard install.
 
-You may also clone the git repository, rename the folder to `Robots`, and build from source with:
-
-```
-composer install --no-dev
-```
+You may also clone the git repository, and rename the folder to `Robots`.
 
 ## License
 
