@@ -28,11 +28,6 @@ return [
             'Robots\Form\ConfigForm' => Form\ConfigForm::class
         ],
     ],
-    'robots' => [
-        'config' => [
-            'robots_content' => '',
-        ],
-    ],
 ];
 
 ?>

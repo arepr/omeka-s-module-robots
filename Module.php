@@ -2,18 +2,13 @@
 
 namespace Robots;
 
-require_once __DIR__ . '/vendor/autoload.php';
-
-use Common\TraitModule;
 use Omeka\Module\AbstractModule;
+use Laminas\Mvc\Controller\AbstractController;
 use Laminas\Mvc\MvcEvent;
+use Laminas\View\Renderer\PhpRenderer;
 
 class Module extends AbstractModule
 {
-    const NAMESPACE = __NAMESPACE__;
-
-    use TraitModule;
-    
     /**
      * Get this module's configuration array.
      *
@@ -48,6 +43,27 @@ class Module extends AbstractModule
                 \Robots\Controller\RobotsController::class
             ]
         );
+    }
+
+    public function getConfigForm(PhpRenderer $renderer)
+    {
+        $services = $this->getServiceLocator();
+        $forms = $services->get('FormElementManager');
+        $settings = $services->get('Omeka\Settings');
+
+        $form = $forms->get(Form\ConfigForm::class);
+        $form->setData([
+            'robots_content' => $settings->get('robots_content', ''),
+        ]);
+
+        return $renderer->formCollection($form);
+    }
+
+    public function handleConfigForm(AbstractController $controller)
+    {
+        $services = $this->getServiceLocator();
+        $settings = $services->get('Omeka\Settings');
+        $settings->set('robots_content', $controller->params()->fromPost('robots_content'));
     }
 }
 
